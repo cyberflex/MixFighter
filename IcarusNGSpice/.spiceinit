@@ -1,0 +1,10 @@
+
+** put this file to current path where ngspice is started from
+
+** ngspice-34-manualp.pdf 16.16.x
+*set debug
+*set ngdebug
+
+
+** ngspice-34-manualp.pdf 16.14.x  (hhhhh, pspice, ... compatability)
+set ngbehavior=hs

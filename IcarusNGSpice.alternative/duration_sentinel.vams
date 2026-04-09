@@ -1,0 +1,62 @@
+// ============================================================
+// duration_sentinel.vams
+//
+// Verilog-AMS behavioral model: integrates the time a signal
+// spends above (or below) a threshold.  When the integral
+// reaches hold_time, the output "done" node is driven high.
+//
+// Compile with OpenVAF:
+//   openvaf duration_sentinel.vams -o duration_sentinel.osdi
+//
+// Use in netlist (.spi):
+//   .pre_osdi duration_sentinel.osdi
+//   X_dur0  Qbar  dur0_done  duration_sentinel
+//   +        v_thresh=0.9  hold_time=5e-9  above=1
+//
+// Then expose dur0_done and put a threshold sentinel on it:
+//   expose_analog_5  = dur0_done -> tb_mixed.dur0_out
+//   analog_event_1   = threshold dur0_done rising 0.5
+//
+// SPICE-solver accuracy: idt() uses the same adaptive-step
+// integrator as the rest of the transient analysis.
+// The built-in C++ DURATION sentinel accumulates at output-step
+// granularity; this OSDI model integrates at every solver step.
+//
+// Parameters:
+//   v_thresh  — threshold voltage (V)
+//   hold_time — required duration above/below threshold (s)
+//   above     — 1 = fire when V(in) > v_thresh (default)
+//               0 = fire when V(in) < v_thresh
+//   ic        — initial value of the accumulator (s), default 0
+// ============================================================
+
+`include "disciplines.vams"
+`include "constants.vams"
+
+module duration_sentinel(in, done);
+    input  in;
+    output done;
+    electrical in, done;
+
+    parameter real    v_thresh  = 0.9  from (0:inf);
+    parameter real    hold_time = 5e-9 from (0:inf);
+    parameter integer is_above     = 1;
+    parameter real    ic        = 0.0;
+
+    real cond_val;
+    real accum;
+
+    analog begin
+        // Condition signal: 1.0 while criterion is met, else 0.0
+        if (is_above)
+            cond_val = (V(in) > v_thresh) ? 1.0 : 0.0;
+        else
+            cond_val = (V(in) < v_thresh) ? 1.0 : 0.0;
+
+        // Integrate condition time.  ic sets the initial value.
+        accum = idt(cond_val, ic);
+
+        // Drive output: 0 V before hold_time reached, 1 V after.
+        V(done) <+ (accum >= hold_time) ? 1.0 : 0.0;
+    end
+endmodule

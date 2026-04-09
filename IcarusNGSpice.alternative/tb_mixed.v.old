@@ -1,0 +1,197 @@
+module DSMCounter(
+    input i_clk,
+    input i_rst,
+    input i_Qbar,
+
+    output reg[31:0] o_cntQbar,
+    output reg o_ready
+);
+ parameter CNT_CLK = 22;
+
+ reg [31:0] cnt;
+ reg [31:0] cntQbar;
+ reg [31:0] cntTotal;
+
+
+
+ always @(posedge i_clk) begin
+    if(i_rst) begin
+	cnt <= 0;
+	cntQbar <= 0;
+	o_cntQbar <= 0;
+	o_ready <= 0;
+	cntTotal <= 0;
+    end else begin
+	o_ready <= 0;
+	cntTotal <= cntTotal + 1;
+	if(i_Qbar == 1) begin
+		cntQbar <= cntQbar + 1;
+	end
+	if(cnt == CNT_CLK-1) begin
+		o_cntQbar <= cntQbar;
+		o_ready <= 1;
+		cnt <= 0;
+		cntQbar <= 0;
+	end else begin
+	    cnt <= cnt + 1;
+	end
+    end
+ end
+
+endmodule
+
+
+
+
+module tb_mixed;
+    reg clk   = 0;
+    reg rst_n = 0;
+
+    localparam vref = 1.0;
+    real levelHi = vref * 0.9;
+    real levelLo = vref * 0.1;
+
+    integer outp_idx, outm_idx, inp_idx, Qbar_idx;
+
+    always #5 clk = ~clk;   // 100 MHz
+
+//    initial begin
+//	clk = 0;          // start low
+//	#2;               // wait 2 time units
+//	forever #5 clk = ~clk;   // then toggle every 5
+//    end
+
+    reg clkFast   = 0;
+    always #0.1 clkFast = ~clkFast; 
+
+    reg bbb = 1;
+    wire assigned_bbb = bbb;
+
+    ////analog voltages which we send to netlist througth bridge
+    real VI =0.64;
+    real assigned_VI = VI;
+
+    //// analog signals set by bridge need to be used (at least in assign expression)
+    //// due to make icarus to NOT optimise them out
+    real VQbar, vbuck, vbucki, analogClk, phi1, phi2, aaa;
+    wire assigned_VQbar;
+    assign assigned_VQbar = VQbar;
+    wire assigned_vbuck;
+    assign assigned_vbuck = vbuck;
+    wire assigned_vbucki;
+    assign assigned_vbucki = vbucki;
+    wire assigned_analogClk;
+    assign assigned_analogClk = analogClk;
+    wire assigned_phi1;
+    assign assigned_phi1 = phi1;
+    wire assigned_phi2;
+    assign assigned_phi2 = phi2;
+
+
+    reg clkPhi2;
+//    wire assigned_clkPhi2 = clkPhi2;
+    reg Qbar;
+
+    // ── High-rate analog monitoring (clkFast, 1 GHz) ───────────────────────────
+    // $spice_sync() here gives more SPICE time-points in the VCD — useful for
+    // seeing analog waveforms without aliasing at the slower clock rate.
+    // The bridge injects expose_analog values (Vout_plus, VoutFast_plus etc.)
+    // at each sync. No $get_analog_voltage or index tracking needed.
+//    always @(posedge clkFast) begin
+//`ifdef MIXED_SIM
+//        $spice_sync();
+//`endif
+//    end
+
+
+    // ── High-rate analog monitoring (clkFast, 1 GHz) ───────────────────────────
+    // $spice_sync() here gives more SPICE time-points in the VCD — useful for
+    // seeing analog waveforms without aliasing at the slower clock rate.
+    // The bridge injects expose_analog values (Vout_plus, VoutFast_plus etc.)
+    // at each sync. No $get_analog_voltage or index tracking needed.
+    always @(posedge clkFast) begin
+`ifdef MIXED_SIM
+        $spice_sync();
+	//Qbar = $analog_sig_name(Qbar_idx);
+`endif
+	$display("verilog time=%0t", $time);
+
+	clkPhi2 = (phi2 > levelHi)? 1 :0 ;
+	Qbar = (VQbar > levelHi)? 1 :0 ;
+
+    end
+
+//    always begin
+//       integer i;
+//       for (i = 0; i < 7; i = i + 1) begin
+//          @(posedge clk);
+//       end
+//       // do something
+//    end
+
+
+    initial begin
+        $dumpfile("mixed_sim.vcd");
+        $dumpvars(0, tb_mixed);
+	
+        // #1: wait past t=0 so ensure_spice_sync sees t_now > last_hs=0,
+        // bootstraps NGSpice, and builds sig_map before we query indices.
+        #1;
+`ifdef MIXED_SIM
+        $spice_sync();
+`endif
+
+        //outp_idx = $analog_sig_index("outp");
+        //outm_idx = $analog_sig_index("outm");
+        //inp_idx  = $analog_sig_index("inp");
+        //Qbar_idx  = $analog_sig_index("Qbar");
+
+        #24  rst_n = 1;   // release reset at t=25ns (same as before)
+	#500 $finish;
+    end
+
+    initial begin
+	#350
+	VI = 0.6;
+	
+    end
+
+
+`ifndef MIXED_SIM
+    //// emulate Qbar when simulationg without SPICE analog domain
+    reg emulatedQbar;
+    reg [31:0] emulatedCntQbar;
+    always @(posedge clk) begin
+	if(rst_n == 0) begin
+	    emulatedQbar <= 0;
+	    emulatedCntQbar <= 0;
+	end else begin
+	    emulatedQbar <= 0;
+	    emulatedCntQbar <= emulatedCntQbar + 1;
+	    if(emulatedCntQbar == 5) begin
+		emulatedCntQbar <= 0;
+		emulatedQbar <= 1;
+	    end
+	end
+    end
+`endif
+
+
+
+    DSMCounter dut(
+`ifdef MIXED_SIM
+	.i_clk(clkPhi2),
+`else
+	.i_clk(clk),
+`endif
+	.i_rst(~rst_n),
+`ifdef MIXED_SIM
+	.i_Qbar(Qbar),
+`else
+	.i_Qbar(emulatedQbar),
+`endif
+
+	.o_cntQbar()
+    );
+
+endmodule

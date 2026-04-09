@@ -1,0 +1,121 @@
+[*]
+[*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
+[*] Sun Mar 22 20:08:53 2026
+[*]
+[dumpfile] "/tmp/1/MixedSim/IcarusNGSpice/mixed_sim.vcd"
+[dumpfile_mtime] "Sun Mar 22 19:46:57 2026"
+[dumpfile_size] 158895
+[savefile] "/tmp/1/MixedSim/IcarusNGSpice/mixed_sim.gtkw"
+[timestart] 631300
+[size] 1633 1153
+[pos] -130 187
+*-17.000000 255000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_mixed.
+[treeopen] tb_mixed.dut.
+[sst_width] 214
+[signals_width] 366
+[sst_expanded] 1
+[sst_vpaned_height] 343
+@420
+tb_mixed.dut.LATCH
+@28
+tb_mixed.dut.state[2:0]
+@200
+-
+-
+@28
+tb_mixed.dut.clk
+tb_mixed.dut.comp_latch
+@420
+tb_mixed.dut.comp_result
+@24
+tb_mixed.dut.next_state[2:0]
+tb_mixed.dut.phase_ctrl[1:0]
+@28
+tb_mixed.dut.sample_en
+@22
+tb_mixed.dut.sar_bits[7:0]
+tb_mixed.dut.sar_result[7:0]
+@8022
+tb_mixed.dut.sar_result[7:0]
+@24
+>300
+tb_mixed.dut.state[2:0]
+@28
+>0
+tb_mixed.dut.comp_latch
+@420
+tb_mixed.dut.comp_result
+@20000
+-
+@28
+tb_mixed.dut.rst_n
+@8028
+tb_mixed.dut.Vdiff
+@20000
+-
+-
+@8028
+tb_mixed.dut.Vout_minus
+tb_mixed.dut.Vout_plus
+@22
+tb_mixed.dut.bit_count[3:0]
+@8028
+tb_mixed.dut.Vdiff
+@20000
+-
+@24
+tb_mixed.dut.state[2:0]
+@22
+tb_mixed.dut.bit_count[3:0]
+@24
+tb_mixed.dut.sar_bits[7:0]
+@8022
+tb_mixed.dut.sar_bits[7:0]
+@20000
+-
+@22
+tb_mixed.dut.sar_result[7:0]
+@25
+tb_mixed.dut.sar_result[7:0]
+@8022
+tb_mixed.dut.sar_result[7:0]
+@20000
+-
+@28
+tb_mixed.dut.clk
+@420
+tb_mixed.dut.comp_result
+@8024
+tb_mixed.dut.Vdiff
+@20000
+-
+@18028
+>-200
+tb_mixed.dut.assigned_VoutFast_plus
+@20000
+>0
+-
+-
+@8028
+tb_mixed.dut.VoutFast_plus
+@20000
+-
+-
+@18028
+>3000
+tb_mixed.dut.Vout_minus
+@8028
+>0
+tb_mixed.dut.Vout_minus
+@18028
+tb_mixed.dut.Vin_analog
+@20000
+>500
+-
+>0
+-
+@28
+tb_mixed.dut.clkFast
+[pattern_trace] 1
+[pattern_trace] 0

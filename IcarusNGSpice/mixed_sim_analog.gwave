@@ -1,0 +1,31 @@
+#!/usr/bin/gwave -s
+!#
+; gwave script
+(require-n-wavepanels 2)
+(set! default-measure1-function 5)
+(let ((df (if script-target-datafile
+           script-target-datafile
+           (find-or-load-wavefile "mixed_sim_analog.raw"))))
+ (wavepanel-add-var-setup df (nth-wavepanel 0) "v(comp_latch_clk)" 0)
+ (wavepanel-add-var-setup df (nth-wavepanel 0) "v(comp_out)" 1)
+ (wavepanel-add-var-setup df (nth-wavepanel 0) "v(comp_raw)" 2)
+ (wavepanel-add-var-setup df (nth-wavepanel 0) "i(vcomp_latch)" 3)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "v(ph_sample)" 0)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "v(inp)" 1)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "v(inm)" 2)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "v(comp_latch_clk)" 3)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "v(inm)" 2)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "v(inp)" 1)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "v(ph_sample)" 0)
+)
+(x-zoom! 1.0e-13 5.0e-7)
+(wtable-set-xlogscale! #f)
+(set! default-wavepanel-type 0)
+(let ((wp (nth-wavepanel 0)))
+ (set-wavepanel-ylogscale! wp #f)
+ (set-wavepanel-type! wp 0)
+)
+(let ((wp (nth-wavepanel 1)))
+ (set-wavepanel-ylogscale! wp #f)
+ (set-wavepanel-type! wp 0)
+)
