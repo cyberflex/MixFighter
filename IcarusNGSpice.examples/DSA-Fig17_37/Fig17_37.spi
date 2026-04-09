@@ -1,0 +1,106 @@
+*** SPICE deck for cell Fig17_37{sch} from library CMOSedu_Ch17_50n
+*** Created on Thu Jun 14, 2007 07:27:46
+*** Last revised on Fri Mar 13, 2026 20:01:17
+*** Written on Fri Mar 13, 2026 21:17:53 by Electric VLSI Design System, version 9.08e
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+*** Lambda Conversion ***
+.opt scale=0.025U
+
+
+*** SUBCIRCUIT CMOSedu_Ch17_50n__NOR FROM CELL NOR{sch}
+.SUBCKT CMOSedu_Ch17_50n__NOR A B Out
+** GLOBAL gnd
+** GLOBAL vdd
+MM2 vdd A net@40 vdd P_50n L=2 W=40
+MM3 net@40 B Out vdd P_50n L=2 W=40
+MM5 Out B gnd gnd N_50n L=2 W=20
+MM6 Out A gnd gnd N_50n L=2 W=20
+.ENDS CMOSedu_Ch17_50n__NOR
+
+.global gnd vdd
+
+*** TOP LEVEL CELL: Fig17_37{sch}
+MM3 vbucki VR net@1 gnd N_50n L=2 W=20
+MM4 net@1 Q net@2 gnd N_50n L=2 W=20
+MM5 net@2 phi1 net@3 gnd N_50n L=2 W=20
+MM6 net@3 phi2 gnd gnd N_50n L=2 W=20
+MM7 vbuck VI net@4 gnd N_50n L=2 W=20
+MM8 net@4 vdd net@5 gnd N_50n L=2 W=20
+MM9 net@5 phi1 net@6 gnd N_50n L=2 W=20
+MM10 net@6 phi2 gnd gnd N_50n L=2 W=20
+MM14 gnd vbuck gnd gnd N_50n L=20 W=1000
+MM15 gnd vbucki gnd gnd N_50n L=20 W=1000
+MM16 Outi phi2 gnd gnd N_50n L=2 W=200
+MM17 Outi Out gnd gnd N_50n L=2 W=200
+MM18 Out Outi gnd gnd N_50n L=2 W=200
+MM19 Out phi2 gnd gnd N_50n L=2 W=200
+Mnmos@0 net@83 Out net@84 vdd P_50n L=2 W=400
+Mpmos@0 net@84 phi2 Outi vdd P_50n L=2 W=400
+Mpmos@1 vdd vbuck net@83 vdd P_50n L=2 W=400
+Mpmos@2 net@156 phi2 Out vdd P_50n L=2 W=400
+Mpmos@3 net@157 Outi net@156 vdd P_50n L=2 W=400
+Mpmos@4 vdd vbucki net@157 vdd P_50n L=2 W=400
+Mpmos@5 vdd net@6 vdd vdd P_50n L=20 W=100
+Mpmos@6 vdd net@3 vdd vdd P_50n L=20 W=100
+Mpmos@7 vdd vbucki vbuck vdd P_50n L=20 W=20
+Mpmos@8 vdd vbucki vbucki vdd P_50n L=20 W=20
+XNOR@0 Out Qbar Q CMOSedu_Ch17_50n__NOR
+XNOR@1 Q Outi Qbar CMOSedu_Ch17_50n__NOR
+
+
+* Spice Code nodes in cell cell 'Fig17_37{sch}'
+
+* sampling clock from digital testbench
+VclkFast     clkFast 0  DC 0.0
+VclkDigital  clkDigital 0  DC 0.0
+VclkPhi2  clkPhi2 0  DC 0.0
+
+
+VDD VDD 0 DC 1
+**VGND GND 0 DC 0
+*Vaaa 77 99 0.3
+Vbbb bbb 0 DC 0.0
+*Vclk CLK 0 DC 0 PULSE 0 1 5n 10p 10p 5n 10n
+Vphi1 phi1 0 DC 0 PULSE 0 1  1n 10p 10p 4n 10n
+Vphi2 phi2 0 DC 0 PULSE  0 1  6n 10p 10p 4n 10n
+** 0 <= VI <= VR 
+*VI VI 0 DC 640m
+*VI VI 0 DC 500m
+VI VI 0 DC 0
+VR VR  0 DC 650m
+
+
+.control
+set xbrushwidth=3 ; increase linewidth of graphs
+set sqrnoise
+*run
+*echo $plots
+display
+if $co_sim
+    echo "co-simulation mode: skipping quit (bridge will issue write+quit)"
+else
+ iplot -d 5000 vbuck, vbucki, Qbar
+end
+
+tran 1n 1500n 0 uic
+
+plot phi1, phi2
+plot phi2 clkPhi2 
+plot vbuck, vbucki, Qbar
+ * Quit only when running standalone.
+  * The bridge calls ngSpice_Command("set co_sim") before source(), so co_sim
+  * is already defined here during co-sim and this quit is skipped.
+  * Bridge sets: ngSpice_Command("set co_sim") before source().
+*  if $co_sim
+*    echo "co-simulation mode: skipping quit (bridge will issue write+quit)"
+*  else
+*    * plot all
+*    quit
+*
+*  end
+
+.endc
+
+.include cmosedu_models.txt
+.END

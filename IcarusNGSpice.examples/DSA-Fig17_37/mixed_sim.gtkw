@@ -1,0 +1,141 @@
+[*]
+[*] GTKWave Analyzer v3.3.104 (w)1999-2020 BSI
+[*] Tue Mar 24 10:28:27 2026
+[*]
+[dumpfile] "/tmp/1/MixedSim/IcarusNGSpice.examples/DSA-Fig17_37/mixed_sim.fst"
+[dumpfile_mtime] "Tue Mar 24 10:24:53 2026"
+[dumpfile_size] 86841
+[savefile] "/tmp/1/MixedSim/IcarusNGSpice.examples/DSA-Fig17_37/mixed_sim.gtkw"
+[timestart] 0
+[size] 1888 781
+[pos] -1 -1
+*-18.000000 1352800 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tb_mixed.
+[sst_width] 214
+[signals_width] 366
+[sst_expanded] 1
+[sst_vpaned_height] 215
+@28
+tb_mixed.clk
+tb_mixed.rst_n
+@200
+-
+@20008028
+tb_mixed.analogClk
+@200
+-
+@28
+>400
+tb_mixed.clkFast
+@20000
+>0
+-
+@8028
+tb_mixed.phi1
+@20000
+-
+-
+-
+@8022
+tb_mixed.phi2
+@20000
+-
+-
+-
+@90028
+tb_mixed.vbuck
+@20000
+-
+-
+-
+@8028
+tb_mixed.vbucki
+@20000
+-
+-
+-
+@28
+tb_mixed.analogClk
+tb_mixed.rst_n
+tb_mixed.clk
+tb_mixed.clkFast
+tb_mixed.clkPhi2
+@8028
+>1500
++{tb_mixed.phi1} tb_mixed.phi1
+@20000
+>0
+-
+@8028
+tb_mixed.phi2
+@20000
+-
+-
+-
+-
+@24
+>3100
+tb_mixed.dut.cntTotal[31:0]
+>0
+tb_mixed.dut.cnt[31:0]
+[color] 3
+tb_mixed.dut.o_cntQbar[31:0]
+@8024
+tb_mixed.dut.cntQbar[31:0]
+@24
+>-400
+tb_mixed.dut.cntQbar[31:0]
+@28
+>0
+tb_mixed.dut.o_ready
+tb_mixed.dut.i_Qbar
+tb_mixed.dut.i_clk
+@8022
+tb_mixed.VI
+@20001
+-
+@8028
+tb_mixed.VQbar
+@20000
+-
+>3700
+-
+@8028
+>0
+tb_mixed.vbuck
+@20000
+-
+>500
+-
+>0
+-
+-
+@8028
+tb_mixed.vbucki
+@20000
+-
+-
+-
+-
+@22
+tb_mixed.VI
+tb_mixed.dut.cntQbar[31:0]
+@200
+-------------------------------------
+-analog block emulation (`undef MIXED_SIM)
+@28
+tb_mixed.bbb
+@22
+tb_mixed.VQbar
+@28
+tb_mixed.Qbar
+tb_mixed.dut.i_clk
+tb_mixed.dut.i_rst
+tb_mixed.dut.i_Qbar
+@24
+>200
+tb_mixed.dut.cnt[31:0]
+>100
+tb_mixed.dut.cntQbar[31:0]
+[pattern_trace] 1
+[pattern_trace] 0

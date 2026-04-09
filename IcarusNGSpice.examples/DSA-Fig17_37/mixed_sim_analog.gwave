@@ -1,0 +1,31 @@
+#!/usr/bin/gwave -s
+!#
+; gwave script
+(require-n-wavepanels 3)
+(set! default-measure1-function 5)
+(let ((df (if script-target-datafile
+           script-target-datafile
+           (find-or-load-wavefile "mixed_sim_analog.raw"))))
+ (wavepanel-add-var-setup df (nth-wavepanel 0) "v(vbuck)" 0)
+ (wavepanel-add-var-setup df (nth-wavepanel 0) "v(vbucki)" 1)
+ (wavepanel-add-var-setup df (nth-wavepanel 0) "v(qbar)" 2)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "i(vphi2)" 3)
+ (wavepanel-add-var-setup df (nth-wavepanel 1) "i(vphi1)" 2)
+ (wavepanel-add-var-setup df (nth-wavepanel 2) "v(clkphi2)" 2)
+)
+(x-zoom! 1.0000000000000001e-11 5.000000000000001e-7)
+(wtable-set-xlogscale! #f)
+(set! default-wavepanel-type 0)
+(set-wtable-vcursor! 0 1.206972413793104e-7)
+(let ((wp (nth-wavepanel 0)))
+ (set-wavepanel-ylogscale! wp #f)
+ (set-wavepanel-type! wp 0)
+)
+(let ((wp (nth-wavepanel 1)))
+ (set-wavepanel-ylogscale! wp #f)
+ (set-wavepanel-type! wp 0)
+)
+(let ((wp (nth-wavepanel 2)))
+ (set-wavepanel-ylogscale! wp #f)
+ (set-wavepanel-type! wp 0)
+)
